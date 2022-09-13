@@ -1,7 +1,7 @@
 Welcome to the BloomBloom_api wiki!
 Requirement : [Link](https://github.com/manishjohari/bloom_api/blob/main/BE%20interview%20-%20Technical%20practice.pdf)
 
-Check Read Me file to setup project, once done here is a list of API
+Check [ReadMe](https://github.com/manishjohari/bloom_api/blob/main/README.md) file to setup project, once done here is a list of API
 
 1. Signup user (Registration on Website)
 
