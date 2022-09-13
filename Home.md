@@ -58,3 +58,33 @@ Response:
 }
 `
 
+3. Signin as an Admin creds (admin@example.com/foobar123) populated via seed.rb and use admin's auth_token in `Authorization` headers to create Frames and Lense.
+
+`
+> curl --location --request POST 'localhost:3000/api/v1/signin' \
+> --header 'Content-Type: application/json' \
+> --header 'Cookie: _bloom_api_session=Zgdfyjjq1XlAIl7Mgg5JrCcHZuIEmsNPVUOLs9vFaRLu1IuVJyijwfN8%2F5XTXkgJ0zHS2z5xT4girCxWZr2jGUcI76hPChy93BlaYiTdG%2BLxqZOcMuKZLGLbePP5dIwTnNc69%2BnzJWZbIIBsNP7uOVNXF9kaQV5Qk4MpteI4sPhKcnI35sYZunrOM37x%2FLVI64%2FTdAxaBXlQhz7sIb1XQqq8%2F3dmmAfiDScmnAdt3oyIoEAXwjf3c8pl%2FVTV2U0SJfvXdWo2kxzXk55VWd%2BDxsp7rxZxvEz2DFk%3D--3WDcUFAJlqJcuXvB--2jKebFkt1MczXfstMImhog%3D%3D' \
+> --data-raw '{
+>     "user":
+>     {
+>         "email": "admin@example.com",
+>         "password": "foobar123"
+>     }
+> }'
+`
+
+Response:
+
+`
+{
+    "user": {
+        "user_id": 1,
+        "email": "admin@example.com",
+        **"auth_token": "bmx1VrTZVxZ8syWz6dfV"**
+    }
+}
+
+`
+
+
+
