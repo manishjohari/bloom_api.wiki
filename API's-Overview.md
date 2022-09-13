@@ -31,6 +31,8 @@ Response:
 >     }
 > }
 
+***
+
 
 
 2. Singin Existing user
@@ -57,6 +59,8 @@ Response:
 >     }
 > }
 
+***
+
 
 3. Signin as an Admin creds (admin@example.com/foobar123) populated via seed.rb and use admin's auth_token in `Authorization` headers to create Frames and Lense.
 
@@ -81,6 +85,8 @@ Response:
 >         **"auth_token": "bmx1VrTZVxZ8syWz6dfV"**
 >     }
 > }
+
+***
 
 
 4. Create Frame
@@ -129,6 +135,8 @@ Response:
 >         ]
 >     }
 > }
+
+***
 
 
 5. Create Lense (Admin only)
@@ -181,6 +189,75 @@ Response:
 >     }
 > }
 
+***
 
 
+
+6. List all frames (as a User) : Will display only active frames
+
+> curl --location --request GET 'localhost:3000/api/v1/frames'
+
+Response: 
+> [{"id":1,"name":"Frame 1","description":"Description Frame one","status":"active","stock":100,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]},{"id":2,"name":"Frame 2","description":"Description Frame Two","status":"active","stock":0,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]},{"id":3,"name":"Frame 3","description":"Description Frame Three","status":"active","stock":0,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]}]
+
+***
+
+
+
+7. List all frames (as an Admin) : Will display all frames
+
+> curl --location --request GET 'localhost:3000/api/admin/v1/frames'
+
+Response: 
+> [{"id":1,"name":"Frame 1","description":"Description Frame one","status":"active","stock":100,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]},{"id":2,"name":"Frame 2","description":"Description Frame Two","status":"active","stock":0,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]},{"id":3,"name":"Frame 3","description":"Description Frame Three","status":"active","stock":0,"prices":[{"price":140.0,"currency_code":"usd"},{"price":140.0,"currency_code":"gbp"}]},{"id":4,"name":"Frame 4","description":"Description Frame Four","status":"active","stock":35,"prices":[{"price":140.0,"currency_code":"usd"},{"price":200.0,"currency_code":"gbp"}]}]
+
+***
+
+
+8. List all Lense 
+> curl --location --request GET 'localhost:3000/api/admin/v1/lenses'
+
+Response: 
+
+> [{"id":1,"colour":"Green","description":"Description Lense one","prescription_type":"fashion","lens_type":"classic","stock":100,"prices":[{"price":140.0,"currency_code":"usd"},{"price":144.0,"currency_code":"gbp"}]},{"id":2,"colour":"Lense Three","description":"Description Lense Three","prescription_type":"fashion","lens_type":"classic","stock":0,"prices":[{"price":140.0,"currency_code":"usd"},{"price":144.0,"currency_code":"gbp"}]},{"id":3,"colour":"Lense Four","description":"Description Lense Four","prescription_type":"fashion","lens_type":"classic","stock":3,"prices":[{"price":140.0,"currency_code":"usd"},{"price":144.0,"currency_code":"gbp"}]}]
+
+***
+
+9. View final price of Glass
+
+> curl --location --request GET 'localhost:3000/api/v1/glasses/new' \
+> --header 'Authorization: bmx1VrTZVxZ8syWz6dfV' \
+> --header 'Content-Type: application/json' \
+> --header 'Cookie: _bloom_api_session=YrFBF5hC%2FFZYDlSpyvc6w12L1FmKOcjTnpGcpreGKrOq6vznTD3%2B08NGpPgnWBxG2qqUSQpsgmO3Us2Wmd8QXOp20Hedj0XeQx6ho31uoDqH8SQrxpZatbeuqZpVFgE55apj9WWZ818rwnhmLFYD5v4Yrh0oTWonJMuOXnHUs4z8HtB7BB3lP6RT3rRLSr4bG05HFKinDDVpGnCgM5as%2BdiX%2BinTjXwUjxNrOt7nD3WDfO4xDJkW8XTl60aP%2FTKayZDHXQ4Gfe6CJgamJv%2BB9JfR8nEHxwpPlps%3D--Tc6UW44UzjrkobIc--dAEyHXWaGE74yDN9pKKZXQ%3D%3D' \
+> --data-raw '{
+>     "glasses":{
+>         "frame_id": 2,
+>         "lense_id": 1
+>     }
+> }'
+
+Response:
+> {
+>     "glass": {
+>         "frame_id": 2,
+>         "lense_id": 1,
+>         "currency_code": "usd",
+>         "final_price": 280.0,
+>         "price_breakdown": {
+>             "frame_price": 140.0,
+>             "lense_price": 140.0
+>         }
+>     }
+> }
+
+***
+
+
+10. Create Glass and Reduce stock inventory of Frame and Lense purchased.
+
+> curl --location --request POST 'localhost:3000/api/v1/glasses' 
+
+Response:
+
+> {"error":["Frame out of stock","Lense out of stock"]}
 
