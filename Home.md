@@ -4,6 +4,7 @@ Requirement : [Link](https://github.com/manishjohari/bloom_api/blob/main/BE%20in
 Check Read Me file to setup project, once done here is a list of API
 
 1. Signup user (Registration on Website)
+
 Curl request
 `curl --location --request POST 'localhost:3000/api/v1/signup' \
 --header 'Content-Type: application/json' \
