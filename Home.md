@@ -83,5 +83,52 @@ Response:
 > }
 
 
+4. Create Frame
+   Using auth_token of Admin 
+
+> curl --location --request POST 'localhost:3000/api/admin/v1/frames' \
+> --header 'Authorization: bmx1VrTZVxZ8syWz6dfV' \
+> --header 'Content-Type: application/json' \
+> --header 'Cookie: _bloom_api_session=DnVdiXFmpi83cDK%2F5WqgDnCrZFYLgIPIoj%2BXdCLcdB%2FBajCdtWxa4oaafpjlN2YGW6tTd%2BuZipms5G78R3%2BY%2FZ2RtvHuWhmwuz7quAnN6UaV74np9WOruErg0926eJWJHBCpUawyLSq4%2BJOPace2oO6S86S%2F%2FiwFE1OGjVAmY78B2r%2BA6PPH6zj57EADQazrtqjPObsVWvThSVhXRhIh5tG9VI8ZHTZsA0HhewksvELa%2BL4SoT0SnmI3xkqg1oEthr2YCUZtm%2F%2FGJqcXjXQn0X6TNiIgqJ4zxeg%3D--5tdK0FMcoQsuWAhE--eMa4m7nU%2Bn2VGO9ARZl20g%3D%3D' \
+> --data-raw '{
+>     "frames": {
+>         "name": "Frame 4",
+>         "description": "Description Frame Four",
+>         "stock": 35,
+>         "prices_attributes": {
+>             "0": {
+>                 "price": 140.0,
+>                 "currency_code": "usd"
+>             },
+>             "1": {
+>                 "price": 200.0,
+>                 "currency_code": "gbp"
+>             }
+>         }
+>     }
+> }'
+
+Response:
+
+> {
+>     "frame": {
+>         "id": 4,
+>         "name": "Frame 4",
+>         "description": "Description Frame Four",
+>         "status": "active",
+>         "stock": 35,
+>         "prices": [
+>             {
+>                 "price": 140.0,
+>                 "currency_code": "usd"
+>             },
+>             {
+>                 "price": 200.0,
+>                 "currency_code": "gbp"
+>             }
+>         ]
+>     }
+> }
+
 
 
