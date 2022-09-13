@@ -131,4 +131,56 @@ Response:
 > }
 
 
+5. Create Lense (Admin only)
+
+> curl --location --request POST 'localhost:3000/api/admin/v1/lenses' \
+> --header 'Authorization: bmx1VrTZVxZ8syWz6dfV' \
+> --header 'Content-Type: application/json' \
+> --header 'Cookie: _bloom_api_session=2ee%2FnSxUoI6ovc1VVaZ0ZFx1oHrSkdxiCOD12HYr2J%2FIC4flEcXmO3KM6nLQ5wVzXjjuUmqBVvhTNbfPh%2B8jz7wAsMh6WN%2BDCyXDJbuDtHsQ0tEIIRK%2BIBJYmG95xf6qbh4SSH3hBINu4X0N0cOOv2l21hcdAKxfE2D0rQ81BGfFGemWqqCL4wXQs%2FXqPZy5nv8ygvPjciv62Sl20tI6hkeLbQIxYYrIbCmJhYB2TLPxJSxHXPtCzbellPql7VgOO%2Fwmi%2FMYW8mC1xnvqt7usB6x%2Fg%2FbtC1nVV8%3D--V%2B0F0KVod%2B8zgCkN--JIUqIGBp1kFYeiYCFPN2WQ%3D%3D' \
+> --data-raw '{
+>     "lenses":
+>         {
+>             "colour": "Lense Four",
+>             "description": "Description Lense Four",
+>             "stock": 3,
+>             "prescription_type": "fashion",
+>             "lens_type": "classic",
+>             "prices_attributes": {
+>                 "0": {
+>                     "price": 140.0,
+>                     "currency_code": "usd"
+>                 },
+>                 "1": {
+>                     "price": 144.0,
+>                     "currency_code": "gbp"
+>                 }
+>             }
+>         }
+> }'
+
+Response:
+
+> {
+>     "lense": {
+>         "id": 3,
+>         "colour": "Lense Four",
+>         "description": "Description Lense Four",
+>         "prescription_type": "fashion",
+>         "lens_type": "classic",
+>         "stock": 3,
+>         "prices": [
+>             {
+>                 "price": 140.0,
+>                 "currency_code": "usd"
+>             },
+>             {
+>                 "price": 144.0,
+>                 "currency_code": "gbp"
+>             }
+>         ]
+>     }
+> }
+
+
+
 
